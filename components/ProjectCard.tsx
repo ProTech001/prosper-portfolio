@@ -21,6 +21,13 @@ const tagColors: Record<string, string> = {
   Visualization: "bg-accent-purple/15 text-accent-purple",
   Design: "bg-accent-teal/15 text-accent-teal",
   Tools: "bg-accent-cyan/15 text-accent-cyan",
+  Data: "bg-accent-teal/15 text-accent-teal",
+  ML: "bg-accent-cyan/15 text-accent-cyan",
+  UCD: "bg-accent-purple/15 text-accent-purple",
+  MDE: "bg-accent-teal/15 text-accent-teal",
+  Blockchain: "bg-accent-purple/15 text-accent-purple",
+  Security: "bg-accent-cyan/15 text-accent-cyan",
+  SE: "bg-accent-purple/15 text-accent-purple",
 };
 
 export default function ProjectCard({
@@ -126,13 +133,17 @@ export default function ProjectCard({
                 <div className="md:col-span-2">
                   <a
                     href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={project.link.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      project.link.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     onClick={(e) => e.stopPropagation()}
                     className="inline-flex items-center gap-2 text-sm text-accent-cyan hover:underline"
                   >
                     <ExternalLink size={14} />
-                    View on GitHub
+                    {project.linkLabel ?? "View on GitHub"}
                   </a>
                 </div>
               )}

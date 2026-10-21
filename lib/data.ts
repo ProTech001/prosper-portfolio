@@ -8,6 +8,7 @@ export interface Project {
   implementation: string;
   keyInsight: string;
   link?: string;
+  linkLabel?: string;
 }
 
 export interface Skill {
@@ -78,6 +79,23 @@ export const projects: Project[] = [
       "Comparative evaluation using benchmark datasets, analyzing explanation fidelity, consistency, and the impact on human decision-making processes.",
     keyInsight:
       "Effective explainability is not just about technical accuracy of explanations but about whether they actually improve human understanding and appropriate trust in AI decisions.",
+  },
+  {
+    id: "raha-error-detection",
+    title: "Raha: Configuration-Free Error Detection",
+    tagline:
+      "Data Science seminar on automated data cleaning with machine learning",
+    tags: ["Data", "ML", "Research"],
+    problem:
+      "Traditional error detection systems need heavy manual configuration and labeled data, and they struggle to keep up with large, changing datasets.",
+    approach:
+      "Analyzed Raha's machine learning pipeline and compared it with HoloDetect, Baran, and Uni-Detect, focusing on how configuration-free systems reduce expert effort while remaining accurate.",
+    implementation:
+      "Studied Raha's nine-step workflow — feature vectors, sampling, clustering, label propagation, and multi-strategy detection (outliers, patterns, rules, and knowledge bases) — and worked with the open-source Raha system.",
+    keyInsight:
+      "Automated data cleaning works best when machine learning handles configuration and scale, while a small amount of targeted human labeling keeps accuracy high across new datasets.",
+    link: "/Raha_Error_Detection_Seminar.pdf",
+    linkLabel: "Read seminar report",
   },
   {
     id: "student-exchange",
