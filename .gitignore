@@ -36,6 +36,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local duplicates
+package-lock 2.json
+/Prosper_Chima_CV.pdf
+/Prosper Chima_CV.pdf
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
