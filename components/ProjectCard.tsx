@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
-import { ExternalLink, Star, X } from "lucide-react";
+import { Download, ExternalLink, Star, X } from "lucide-react";
 import type { Project } from "@/lib/data";
 
 interface ProjectCardProps {
@@ -129,22 +129,50 @@ export default function ProjectCard({
                   {project.keyInsight}
                 </p>
               </div>
-              {project.link && (
-                <div className="md:col-span-2">
-                  <a
-                    href={project.link}
-                    target={project.link.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      project.link.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-2 text-sm text-accent-cyan hover:underline"
-                  >
-                    <ExternalLink size={14} />
-                    {project.linkLabel ?? "View on GitHub"}
-                  </a>
+              {(project.link || project.extraLinks?.length) && (
+                <div className="md:col-span-2 flex flex-wrap gap-x-6 gap-y-2">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target={project.link.startsWith("http") ? "_blank" : undefined}
+                      rel={
+                        project.link.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 text-sm text-accent-cyan hover:underline"
+                    >
+                      {project.link.startsWith("http") ? (
+                        <ExternalLink size={14} />
+                      ) : (
+                        <Download size={14} />
+                      )}
+                      {project.linkLabel ?? "View on GitHub"}
+                    </a>
+                  )}
+                  {project.extraLinks?.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={
+                        item.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      download={item.href.endsWith(".pdf") ? true : undefined}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 text-sm text-accent-cyan hover:underline"
+                    >
+                      {item.href.startsWith("http") ? (
+                        <ExternalLink size={14} />
+                      ) : (
+                        <Download size={14} />
+                      )}
+                      {item.label}
+                    </a>
+                  ))}
                 </div>
               )}
             </div>

@@ -9,6 +9,7 @@ export interface Project {
   keyInsight: string;
   link?: string;
   linkLabel?: string;
+  extraLinks?: { href: string; label: string }[];
 }
 
 export interface Skill {
@@ -60,10 +61,17 @@ export const projects: Project[] = [
     approach:
       "Designed and implemented an MCP server to connect large language models with the MM-AR metamodeling platform, enabling natural language interaction with formal modeling tools.",
     implementation:
-      "Built a Model Context Protocol server that translates natural language instructions into metamodeling operations, allowing users to create domain-specific languages and model instances conversationally.",
+      "Built MMAR-MCP with 62 tools, five resources, and three guided prompts. Designed 24 controlled experiments across four modelling languages and two abstraction levels, reaching a macro-average structural F1 of 0.967 and identifying systematic Boolean attribute-type substitutions.",
     keyInsight:
-      "LLMs can serve as interactive partners in model creation when given structured protocol access to modeling platforms, dramatically lowering the barrier to formal system design.",
+      "LLMs can serve as interactive partners in model creation when given structured protocol access to modeling platforms, but systematic evaluation is what reveals where they still fail.",
     link: "https://github.com/ProTech001/mmar-mcp-server",
+    linkLabel: "View on GitHub",
+    extraLinks: [
+      {
+        href: "/Chima_Prosper_Master_Thesis.pdf",
+        label: "Download master's thesis",
+      },
+    ],
   },
   {
     id: "xai-analysis",
@@ -79,6 +87,21 @@ export const projects: Project[] = [
       "Comparative evaluation using benchmark datasets, analyzing explanation fidelity, consistency, and the impact on human decision-making processes.",
     keyInsight:
       "Effective explainability is not just about technical accuracy of explanations but about whether they actually improve human understanding and appropriate trust in AI decisions.",
+  },
+  {
+    id: "smartdoc",
+    title: "SmartDoc",
+    tagline:
+      "AI-assisted extraction and invoice automation with structured, reviewable outputs",
+    tags: ["AI", "LLM", "Systems"],
+    problem:
+      "Small-business invoicing still depends on manual data entry from messy documents, which is slow and error-prone.",
+    approach:
+      "Built an AI-assisted workflow that extracts invoice information into structured, reviewable outputs rather than treating the model as an opaque black box.",
+    implementation:
+      "Independent project using TypeScript, React, Fastify, SQLite, and the Vercel AI SDK to support extraction, review, and automation.",
+    keyInsight:
+      "Useful document AI keeps a human in the loop: structured outputs matter more than fully automatic guesses.",
   },
   {
     id: "raha-error-detection",
@@ -167,7 +190,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Java / Spring", level: 90 },
       { name: "JavaScript / TypeScript", level: 88 },
       { name: "Python", level: 82 },
-      { name: "SQL (MySQL, Oracle, SQL Server)", level: 85 },
+      { name: "SQL (MySQL, Oracle, SQL Server, SQLite)", level: 85 },
       { name: "HTML / CSS", level: 90 },
       { name: "XML / XSLT / JSON", level: 78 },
     ],
@@ -177,7 +200,9 @@ export const skillCategories: SkillCategory[] = [
     accent: "purple",
     skills: [
       { name: "Large Language Models (LLMs)", level: 85 },
+      { name: "PyTorch / Hugging Face", level: 78 },
       { name: "Explainable AI (XAI)", level: 78 },
+      { name: "Experimental Evaluation", level: 82 },
       { name: "Natural Language Interfaces", level: 80 },
       { name: "Model-Driven Engineering", level: 82 },
       { name: "Metamodeling", level: 80 },
@@ -200,7 +225,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "Git / Agile Development", level: 85 },
       { name: "Node.js / NPM", level: 82 },
-      { name: "React / Next.js", level: 80 },
+      { name: "React / Next.js / Fastify", level: 80 },
       { name: "Docker / Microservices", level: 72 },
       { name: "REST / Postman", level: 80 },
       { name: "SharePoint / O365 / Azure", level: 80 },
@@ -211,10 +236,10 @@ export const skillCategories: SkillCategory[] = [
 
 export const timeline: TimelineEntry[] = [
   {
-    year: "2014",
+    year: "2015",
     title: "B.Tech in Information Technology",
     description:
-      "Began studies at the Federal University of Technology Owerri (FUTO), Nigeria. Graduated in 2019 with a 3.85/5 GPA, with thesis on 'Development of a Call Center Solution for MSMEs'.",
+      "Began studies at the Federal University of Technology Owerri (FUTO), Nigeria. Graduated in 2021 with a 3.85/5 CGPA (Second Class Honours, Upper Division), with thesis on 'Development of a Call Center Solution for MSMEs'.",
   },
   {
     year: "2019",
@@ -244,7 +269,7 @@ export const timeline: TimelineEntry[] = [
     year: "2023",
     title: "Master's in Computer Science, University of Bern",
     description:
-      "Completed an M.Sc. in Computer Science focused on Human-Computer Interaction, AI, and metamodeling. Thesis on enabling LLM-based interaction with a metamodeling platform via MCP.",
+      "Completed a joint M.Sc. in Computer Science with the Universities of Neuchâtel and Fribourg (90 ECTS; overall grade 4.50/6; thesis 5.00/6). Thesis on enabling LLM-based interaction with a metamodeling platform via MCP, supervised by Prof. Dr. Hans-Georg Fill.",
   },
   {
     year: "2026",
@@ -256,7 +281,7 @@ export const timeline: TimelineEntry[] = [
     year: "Now",
     title: "Human-AI Systems Research",
     description:
-      "Building tools at the intersection of HCI, LLMs, and model-driven engineering. Passionate about developing and communicating technology solutions while contributing to research, innovation, and community-driven learning. Based in Zurich, Switzerland.",
+      "Building tools at the intersection of trustworthy AI, experimental evaluation, LLMs, and model-driven engineering. Based in Aathal-Seegräben, Switzerland.",
   },
 ];
 
@@ -270,6 +295,7 @@ export const leadership: WorkEntry[] = [
       "Support the growth of the Cursor community in Bern through knowledge-sharing sessions and technical discussions",
       "Guide students, developers, and professionals in effective use of AI-assisted development tools",
       "Promote responsible adoption of emerging technologies through demonstrations, mentoring, and peer support",
+      "Interested in contributing to undergraduate teaching and student guidance",
     ],
   },
 ];
@@ -277,7 +303,7 @@ export const leadership: WorkEntry[] = [
 export const workExperience: WorkEntry[] = [
   {
     period: "09/2023 – Present",
-    title: "Systems Engineer & User-Focused Software Developer",
+    title: "Systems Engineer & User-Focused Software Developer (Part-time)",
     company: "Krentzel Reinigungsdienste",
     location: "Zurich, Switzerland",
     points: [
@@ -289,7 +315,7 @@ export const workExperience: WorkEntry[] = [
   },
   {
     period: "07/2022 – 06/2023",
-    title: "Technical Development Consultant",
+    title: "Technical Development Consultant (Full-time internship)",
     company: "Planon",
     location: "Zurich, Switzerland",
     points: [
@@ -301,8 +327,19 @@ export const workExperience: WorkEntry[] = [
     ],
   },
   {
+    period: "12/2019 – 05/2022",
+    title: "Technical Support Engineer (Freelancer, part-time)",
+    company: "Upwork",
+    location: "Remote (United States)",
+    points: [
+      "Supported enterprise clients with SharePoint, Office 365, Exchange Online, and cloud-based solutions",
+      "Assisted with system migrations, data configuration, and platform administration",
+      "Monitored and troubleshot collaboration and communication systems using diagnostic tools and logs",
+    ],
+  },
+  {
     period: "09/2020 – 01/2022",
-    title: "Junior Software Developer",
+    title: "Junior Software Developer (Part-time)",
     company: "Egobeke Cooperative",
     location: "Owerri, Nigeria",
     points: [
@@ -313,19 +350,8 @@ export const workExperience: WorkEntry[] = [
     ],
   },
   {
-    period: "12/2019 – 05/2022",
-    title: "Technical Support Engineer (Freelancer)",
-    company: "Upwork",
-    location: "Remote (United States)",
-    points: [
-      "Supported enterprise clients with SharePoint, Office 365, Exchange Online, and cloud-based solutions",
-      "Assisted with system migrations, data configuration, and platform administration",
-      "Monitored and troubleshot collaboration and communication systems using diagnostic tools and logs",
-    ],
-  },
-  {
     period: "07/2019 – 12/2019",
-    title: "Web Developer",
+    title: "Web Developer (Part-time)",
     company: "Hubney",
     location: "Owerri, Nigeria",
     points: [
@@ -336,7 +362,7 @@ export const workExperience: WorkEntry[] = [
   },
   {
     period: "01/2019 – 04/2019",
-    title: "Software Developer",
+    title: "Software Developer (Part-time)",
     company: "Start Innovation Hub (Facebook Pre-Incubation)",
     location: "Uyo, Nigeria",
     points: [
@@ -388,7 +414,7 @@ export const researchNodes: ResearchNode[] = [
     id: "xai",
     label: "Explainable\nAI",
     description:
-      "Making AI decision-making processes transparent and interpretable to support human understanding and trust.",
+      "Making AI decision-making processes transparent, reliable, and interpretable to support human understanding and trust.",
     group: 1,
   },
   {
@@ -426,9 +452,9 @@ export const researchLinks: ResearchLink[] = [
 
 export const statusCard = {
   status: "M.Sc. Graduate",
-  focus: "Human-AI Interaction",
+  focus: "Trustworthy & Explainable AI",
   currentWork: "SpaceXAI Ambassador",
-  location: "Zurich, Switzerland",
+  location: "Aathal-Seegräben, Switzerland",
 };
 
 export const socialLinks = {

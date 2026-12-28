@@ -17,8 +17,9 @@ export default function ResearchPage() {
             Research
           </h1>
           <p className="mt-3 text-text-secondary max-w-xl">
-            Mapping the connections between my research interests. Hover over
-            nodes to explore.
+            Trustworthy and explainable AI, experimental evaluation of
+            machine-learning systems, LLMs, and model-driven engineering. Hover
+            over nodes to explore.
           </p>
         </motion.div>
 

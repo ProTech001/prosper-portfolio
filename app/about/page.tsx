@@ -47,12 +47,12 @@ export default function AboutPage() {
         >
           <p className="text-text-secondary leading-relaxed">
             I&apos;m Prosper Ukoma Chima, a Computer Science graduate from the
-            University of Bern with experience in software engineering, IT
-            systems, artificial intelligence, and human-centered technology. My
-            work focuses on designing intelligent systems that enable effective
-            collaboration between humans and AI, with particular interest in
-            interactive systems, natural language interfaces, explainable AI,
-            and user-centered design.
+            University of Bern (joint degree with the Universities of Neuchâtel
+            and Fribourg) with experience in software engineering, IT systems,
+            artificial intelligence, and human-centered technology. My work
+            focuses on trustworthy and explainable AI, experimental evaluation
+            of intelligent systems, natural language interfaces, and
+            user-centered design.
           </p>
           <p className="text-text-secondary leading-relaxed mt-4">
             I have experience building enterprise and data-driven systems,
@@ -68,14 +68,24 @@ export default function AboutPage() {
           </p>
 
           {/* Download CV */}
-          <a
-            href="/ProsperChima_CV.pdf"
-            download
-            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent-cyan/10 text-accent-cyan hover:bg-accent-cyan/20 transition-colors duration-200"
-          >
-            <Download size={16} />
-            Download Full CV
-          </a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/ProsperChima_CV.pdf"
+              download
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent-cyan/10 text-accent-cyan hover:bg-accent-cyan/20 transition-colors duration-200"
+            >
+              <Download size={16} />
+              Download Full CV
+            </a>
+            <a
+              href="/Chima_Prosper_Master_Thesis.pdf"
+              download
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent-cyan/10 text-accent-cyan hover:bg-accent-cyan/20 transition-colors duration-200"
+            >
+              <Download size={16} />
+              Download Master&apos;s Thesis
+            </a>
+          </div>
         </motion.div>
 
         {/* Education */}
@@ -94,18 +104,18 @@ export default function AboutPage() {
               {
                 degree: "Master of Science in Computer Science",
                 school: "University of Bern",
-                period: "01/2023 – 08/2026",
+                period: "01/2023 – 10/2026",
                 location: "Bern, Switzerland",
                 detail:
-                  "Thesis: Enabling LLM-Based Interaction with a Metamodeling Platform via the Model Context Protocol — Bridging LLMs and Modeling Platforms for Human-AI Co-Creation",
+                  "Joint degree with the Universities of Neuchâtel and Fribourg. 90 ECTS | Overall grade: 4.50/6 | Thesis grade: 5.00/6. Thesis: Enabling LLM-Based Interaction with a Metamodeling Platform via the Model Context Protocol, supervised by Prof. Dr. Hans-Georg Fill.",
               },
               {
                 degree: "Bachelor of Technology in Information Technology",
                 school: "Federal University of Technology Owerri (FUTO)",
-                period: "11/2014 – 11/2019",
+                period: "02/2015 – 12/2021",
                 location: "Owerri, Nigeria",
                 detail:
-                  "GPA: 3.85/5 — Thesis: Development of a Call Center Solution for MSMEs",
+                  "CGPA: 3.85/5 — Second Class Honours (Upper Division). Thesis: Development of a Call Center Solution for MSMEs",
               },
             ].map((edu, i) => (
               <motion.div
@@ -248,7 +258,7 @@ export default function AboutPage() {
             <Languages size={14} />
             Language Skills
           </motion.h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -270,24 +280,21 @@ export default function AboutPage() {
               <h3 className="text-base font-semibold text-text-primary">
                 French
               </h3>
-              <div className="mt-2 grid grid-cols-2 gap-2 text-xs font-mono">
-                <div>
-                  <span className="text-text-secondary">Listening</span>
-                  <span className="ml-2 text-accent-teal">C1</span>
-                </div>
-                <div>
-                  <span className="text-text-secondary">Reading</span>
-                  <span className="ml-2 text-accent-teal">B2</span>
-                </div>
-                <div>
-                  <span className="text-text-secondary">Speaking</span>
-                  <span className="ml-2 text-accent-teal">C1</span>
-                </div>
-                <div>
-                  <span className="text-text-secondary">Writing</span>
-                  <span className="ml-2 text-accent-teal">B1</span>
-                </div>
-              </div>
+              <p className="text-sm text-accent-teal mt-1">B2</p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-surface border border-surface-border rounded-xl p-5"
+            >
+              <h3 className="text-base font-semibold text-text-primary">
+                German
+              </h3>
+              <p className="text-sm text-accent-teal mt-1">
+                Basic; willing to improve
+              </p>
             </motion.div>
           </div>
         </div>

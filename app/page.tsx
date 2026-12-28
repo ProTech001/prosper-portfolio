@@ -18,7 +18,7 @@ const quickLinks = [
   },
   {
     title: "Research Focus",
-    description: "Exploring the intersection of AI systems and human interaction",
+    description: "Trustworthy AI, experimental evaluation, and human-AI interaction",
     href: "/research",
     icon: FlaskConical,
     iconClass: "text-accent-purple",
